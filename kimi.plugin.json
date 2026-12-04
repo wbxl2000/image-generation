@@ -1,0 +1,42 @@
+{
+  "name": "kimi-image-generation",
+  "version": "0.1.0",
+  "description": "Generate and edit images from text descriptions or reference images with your Kimi Code plan.",
+  "keywords": [
+    "image generation",
+    "text to image",
+    "image editing",
+    "reference image",
+    "transparent background",
+    "illustration"
+  ],
+  "author": "Moonshot AI",
+  "skills": "./skills/",
+  "mcpServers": {
+    "image": {
+      "command": "node",
+      "args": ["./bin/kimi-image-generation.mjs"],
+      "toolTimeoutMs": 660000
+    }
+  },
+  "interface": {
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "displayName": "Kimi Image Generation",
+    "shortDescription": "Generate and edit images",
+    "longDescription": "Create illustrations, photos, icons, posters, and transparent assets from a text description, or edit, restyle, and combine existing images. Images are saved as local files. Requires signing in to Kimi Code with /login; each generated image uses your Kimi Code plan quota.",
+    "developerName": "Moonshot AI",
+    "mcpOverrides": {
+      "image": {
+        "displayName": "Image Generation",
+        "description": "Generates images through the Kimi Code image service."
+      }
+    },
+    "skillOverrides": {
+      "image-generation": {
+        "displayName": "Image Generation",
+        "description": "Generates or edits images from text descriptions and reference images."
+      }
+    }
+  }
+}

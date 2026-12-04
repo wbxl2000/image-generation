@@ -1,0 +1,18 @@
+{
+  "displayName": "Kimi 图像生成",
+  "shortDescription": "生成和编辑图片",
+  "longDescription": "根据文字描述生成插画、照片、图标、海报和透明背景素材，也可以基于参考图修改、换风格或合成图片。生成的图片会保存为本地文件。需要先用 /login 登录 Kimi Code，每张生成的图片都会消耗 Kimi Code 套餐额度。",
+  "developerName": "Moonshot AI",
+  "mcpOverrides": {
+    "image": {
+      "displayName": "图像生成",
+      "description": "通过 Kimi Code 图像服务生成图片。"
+    }
+  },
+  "skillOverrides": {
+    "image-generation": {
+      "displayName": "图像生成",
+      "description": "根据文字描述和参考图生成或编辑图片。"
+    }
+  }
+}
