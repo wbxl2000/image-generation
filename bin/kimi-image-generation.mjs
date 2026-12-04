@@ -9,5 +9,5 @@ const manifest = JSON.parse(readFileSync(new URL('../kimi.plugin.json', import.m
 serveToolsOverStdio({
   name: manifest.name,
   version: manifest.version,
-  tools: [createGenerateImageTool({ userAgent: `${manifest.name}/${manifest.version}` })],
+  tools: [createGenerateImageTool({ name: manifest.name, version: manifest.version })],
 });
