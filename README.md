@@ -30,7 +30,7 @@ The response only carries a public image URL. The server downloads it without cr
 
 The server reads the OAuth access token that Kimi Code saved for the current environment in `$KIMI_CODE_HOME/credentials/`, using the same file name rules as Kimi Code: `kimi-code.json` for the default service, or `kimi-code-env-<hash>.json` when `KIMI_CODE_BASE_URL` or `KIMI_CODE_OAUTH_HOST` points elsewhere. It never refreshes the token itself. When the service answers 401, it reads the file again and retries once if Kimi Code has refreshed the token in the meantime; otherwise it asks the user to run `/login`.
 
-Requests to the image service carry the same client headers as the other Kimi Code plugins: `X-Msh-Platform`, `X-Msh-Version`, `X-Msh-Device-Name`, `X-Msh-Device-Model`, `X-Msh-Os-Version`, `X-Msh-Device-Id` (read from `$KIMI_CODE_HOME/device_id`), and a new `X-Msh-Tool-Call-Id` for each call. The matching `KIMI_MSH_*` environment variables override them. Error messages end with the request ID and tool call ID, so a failure can be matched with the service logs.
+Requests to the image service carry the same client headers as the other Kimi Code plugins: `X-Msh-Platform`, `X-Msh-Version`, `X-Msh-Device-Name`, `X-Msh-Device-Model`, `X-Msh-Os-Version`, `X-Msh-Device-Id` (read from `$KIMI_CODE_HOME/device_id`), and a new `X-Msh-Tool-Call-Id` for each call. The matching `KIMI_MSH_*` environment variables take precedence; without them the platform is `kimi_code_desktop` inside the desktop app and `kimi_code_cli` elsewhere, and the version is the plugin's own. The `User-Agent` always names the plugin. Error messages end with the request ID and tool call ID, so a failure can be matched with the service logs.
 
 ## Installation
 
