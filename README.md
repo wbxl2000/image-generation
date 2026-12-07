@@ -18,11 +18,11 @@ A Kimi Code plugin that generates and edits images through the Kimi Code image s
 | `output_path` | Yes | Absolute path of the file to create, ending in `.png`, `.jpg`, `.jpeg`, or `.webp`. |
 | `size` | No | `WIDTHxHEIGHT`, default `1024x1024`. |
 | `background` | No | `opaque` (default) or `transparent`. |
-| `reference_images` | No | Up to 8 absolute file paths or public `http(s)` URLs. |
+| `reference_images` | No | Up to 8 absolute file paths, public `http(s)` URLs, or base64 data URLs (`data:image/png`, `image/jpeg`, or `image/webp`). |
 
 Requests without local reference images go to `POST <base URL>/images/generations` as JSON. Requests with local files go to `POST <base URL>/images/edits` as `multipart/form-data`, with the text fields before the `image` files. The base URL is `KIMI_CODE_BASE_URL`, which Kimi Code passes to plugin MCP servers, and defaults to `https://api.kimi.com/coding/v1`.
 
-Before sending anything, the server checks the arguments against the service contract: the size rules, the background value, the output extension, and for reference images the count (8), format (PNG, JPEG, or WebP by file signature), size of each file (16 MiB), and size of the whole request (under 100 MiB).
+Before sending anything, the server checks the arguments against the service contract: the size rules, the background value, the output extension, and for reference images the count (8), the format (PNG, JPEG, or WebP by file signature; a data URL must also contain the type it declares), the size of each local file or data URL image (16 MiB after decoding), and the size of the whole request (under 100 MiB). Public URLs are checked by the service.
 
 The response only carries a public image URL. The server downloads it without credentials, saves it to `output_path` with the extension of the actual format, and never overwrites an existing file: it picks a numbered name such as `image-2.png` instead. The tool result carries the saved path, the public URL, and the image itself, so the agent sees what was generated.
 
