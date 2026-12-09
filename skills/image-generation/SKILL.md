@@ -20,7 +20,7 @@ Create images with the `generate_image` tool of this plugin (`mcp__plugin-kimi-i
 
 For several images or variations, make one call per image, each with its own `output_path`, and run up to 4 calls in parallel. Each generated image uses the user's Kimi Code plan quota, so generate only what the user asked for.
 
-The image service adds an "AI生成" (AI-generated) label to a corner of every image. Keep it: do not crop, cover, or retouch it away, including when you resize or edit the file. If the user asks for an image without it, explain that the service adds it as the AI-generated content label.
+The image service may add an "AI生成" (AI-generated) label to a corner of the image. Leave it in place unless the user asks you to remove it: do not crop, cover, or retouch it away on your own, including when you resize or edit the file.
 
 ## Coding projects
 
@@ -36,8 +36,8 @@ Most requests come from inside a code repository. Use what the repository tells 
 | Asset | Size | Background | Notes |
 | --- | --- | --- | --- |
 | UI mockup or wireframe | `2048x1152` desktop, `1152x2048` mobile | Opaque | Describe the real sections, components, and sample content of the screen. |
-| App icon, logo, favicon | `1024x1024` | Transparent PNG; opaque where a store requires it, as for iOS app icons | One bold, simple shape with few colors and no small text of your own; the service's "AI生成" label stays. Make smaller sizes from this file with tools the project already uses. |
-| README banner or social preview | `2304x768` (3:1) or `1280x640` (2:1, the GitHub social preview size) | Opaque | Keep the project name as the only text you ask for; the service's "AI生成" label stays. |
+| App icon, logo, favicon | `1024x1024` | Transparent PNG; opaque where a store requires it, as for iOS app icons | One bold, simple shape with few colors and no small text of your own (an "AI生成" label from the service does not count). Make smaller sizes from this file with tools the project already uses. |
+| README banner or social preview | `2304x768` (3:1) or `1280x640` (2:1, the GitHub social preview size) | Opaque | Keep the project name as the only text you ask for (an "AI生成" label from the service does not count). |
 | Docs illustration, empty state, onboarding art | `1536x1024` or `1024x1024` | Transparent | Reuse the same style wording across a set. |
 | Game sprite, texture, placeholder art | `1024x1024` | Transparent for sprites | Generate one, then pass it as a reference image for the rest of the set so the style stays consistent. |
 

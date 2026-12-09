@@ -24,7 +24,7 @@ Requests without local reference images go to `POST <base URL>/images/generation
 
 Before sending anything, the server checks the arguments against the service contract: the size rules, the background value, the output extension, and for reference images the count (8), the format (PNG, JPEG, or WebP by file signature; a data URL must also contain the type it declares), the size of each local file or data URL image (16 MiB after decoding), and the size of the whole request (under 100 MiB). Public URLs are checked by the service.
 
-The response only carries a public image URL. The server downloads it without credentials, saves it to `output_path` with the extension of the actual format, and never overwrites an existing file: it picks a numbered name such as `image-2.png` instead. The tool result carries the saved path, the public URL, a reminder to keep the "AI生成" (AI-generated) label the service adds to every image, and the image itself, so the agent sees what was generated.
+The response only carries a public image URL. The server downloads it without credentials, saves it to `output_path` with the extension of the actual format, and never overwrites an existing file: it picks a numbered name such as `image-2.png` instead. The tool result carries the saved path, the public URL, a note to leave any "AI生成" (AI-generated) label from the service in place unless the user asks to remove it, and the image itself, so the agent sees what was generated.
 
 ## Authentication
 
