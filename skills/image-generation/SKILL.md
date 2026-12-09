@@ -1,6 +1,6 @@
 ---
 name: image-generation
-description: Generate or edit images from a text description or reference images and save them as local files, including architecture and flow diagrams, UI mockups and wireframes, app icons, logos and favicons, README banners and social previews, illustrations, sprites, and other project assets. Use when the user asks to draw, create, generate, design, restyle, or edit an image, picture, diagram, mockup, icon, or other visual asset.
+description: Use when the user asks to draw, create, generate, design, restyle, or edit an image, picture, diagram, mockup, icon, or other visual asset. Generates or edits images from a text description or reference images and saves them as local files, including architecture and flow diagrams, UI mockups and wireframes, app icons, logos and favicons, README banners and social previews, illustrations, sprites, and other project assets.
 ---
 
 # Image generation
@@ -9,48 +9,35 @@ Create images with the `generate_image` tool of this plugin (`mcp__plugin-kimi-i
 
 ## Workflow
 
-1. **Write the description.** Turn the request into a specific `description`: subject, setting, composition and framing, style or medium, lighting, color palette, and mood. Quote any text that must appear in the image exactly. Keep the details the user asked for in their own words. When editing, say what to change and what must stay the same. For diagrams, follow [Diagrams](#diagrams).
+1. **Write the description.** Turn the request into a specific `description`: subject, setting, composition and framing, style or medium, lighting, color palette, and mood. Quote any text that must appear in the image exactly. Keep the details the user asked for in their own words. When editing, say what to change and what must stay the same.
 2. **Choose the size.** Match the aspect ratio the user asked for or the intended use; otherwise keep the default `1024x1024`. See [Sizes](#sizes).
 3. **Choose the background.** Use `transparent` only for assets that need it, such as icons, logos, stickers, and cut-outs, and save them as `.png`.
 4. **Choose `output_path`.** Use the location the user asked for, or where the project expects the asset (for example `public/images/hero.png`). Otherwise save to `generated-images/<short-descriptive-name>.png` under the current working directory. Always pass an absolute path.
 5. **Add reference images** when the user supplies or points to images to edit, restyle, or combine: up to 8, as absolute local paths or public URLs. To refine an earlier result, pass that result's public URL from the tool output and describe the change.
 6. **Call the tool once and wait.** A generation usually takes 15-30 seconds and can take several minutes. Do not start another call for the same image because the first one seems slow.
-7. **Check the result.** The tool result includes the generated image. Compare it with the request before replying; if it clearly misses something the user asked for, say so and offer to generate it again instead of regenerating on your own.
+7. **Check the result.** The tool result includes the generated image. Look at it once and compare it with the request; do not zoom in on it, run scripts on it, or retouch it. If it clearly misses something the user asked for, say so and offer to generate it again instead of regenerating on your own; generate it again only after the user agrees, and at most once. Resizing or converting the saved file to fit where it is used is fine.
 8. **Show the result.** Tell the user where the image was saved and embed it in your reply with the Markdown line the tool returns, so apps that render images display it.
 
 For several images or variations, make one call per image, each with its own `output_path`, and run up to 4 calls in parallel. Each generated image uses the user's Kimi Code plan quota, so generate only what the user asked for.
+
+The image service adds an "AI生成" (AI-generated) label to a corner of every image. Keep it: do not crop, cover, or retouch it away, including when you resize or edit the file. If the user asks for an image without it, explain that the service adds it as the AI-generated content label.
 
 ## Coding projects
 
 Most requests come from inside a code repository. Use what the repository tells you before writing the description:
 
-- **Match the project.** Look at its existing images and theme (CSS variables, Tailwind or design-token files, brand colors), and name the palette, fonts, and style in the description so the new image fits.
-- **Follow its conventions** for where assets live (for example `public/`, `assets/`, or `docs/images/`), file names, and formats.
+- **Match the project.** Open its existing logo, icons, and screenshots first, then its theme (CSS variables, Tailwind or design-token files), and name the palette, fonts, and style in the description so the new image fits.
 - **Use real names.** Labels, screen names, and the product name should match the code and docs, quoted exactly.
 - **Update an existing asset** by passing it as a reference image and describing the change.
 - **Generating an image does not change code.** If the user wants the image used, update the references (Markdown, HTML, imports) as a separate edit and give the image meaningful alt text.
-
-### Diagrams
-
-Generated diagrams suit READMEs, docs, slides, and design reviews where a polished picture helps. The labels are drawn as pixels: the image cannot be edited later, and long or numerous labels may come out misspelled. When the user needs an exact diagram that the team will keep editing, suggest a Mermaid diagram in Markdown instead of or alongside the image.
-
-For an architecture diagram:
-
-1. **Ground it in the code.** Read the project layout, entry points, and configuration (package manifests, Docker Compose or Kubernetes files, service clients, environment variables) to list the real components and how they communicate. Do not invent components; leave out or ask about anything you cannot confirm.
-2. **Plan the layout.** Pick a direction (left to right for a request flow, top to bottom for layers), group components into labeled zones such as Client, Services, Data, and External, and keep it to about 12 boxes by merging minor parts.
-3. **Write the description as a spec.** List every box with its exact label in quotes, every arrow with its source, target, and a short label such as "HTTPS" or "events", and every zone. Keep labels to 1-4 words. Ask for a clean flat vector style: white background, rounded rectangles, consistent line weight, legible sans-serif labels, color-coded zones, and no other text.
-4. **Pick the canvas.** Use `2048x1152` (16:9) or `1536x1024` (3:2) with an opaque white or light background, which stays readable in both light and dark themes.
-5. **Check the labels.** Compare every label and arrow in the result with your list, and tell the user about anything wrong or missing before offering to regenerate.
-
-Sequence diagrams, flowcharts, data models, state machines, deployment topologies, and data pipelines work the same way: list every element and label explicitly and keep the count small.
 
 ### Project assets
 
 | Asset | Size | Background | Notes |
 | --- | --- | --- | --- |
 | UI mockup or wireframe | `2048x1152` desktop, `1152x2048` mobile | Opaque | Describe the real sections, components, and sample content of the screen. |
-| App icon, logo, favicon | `1024x1024` | Transparent PNG; opaque where a store requires it, as for iOS app icons | One bold, simple shape with few colors and no small text. Make smaller sizes from this file with tools the project already uses. |
-| README banner or social preview | `2304x768` (3:1) or `1280x640` (2:1, the GitHub social preview size) | Opaque | Keep the project name as the only text. |
+| App icon, logo, favicon | `1024x1024` | Transparent PNG; opaque where a store requires it, as for iOS app icons | One bold, simple shape with few colors and no small text of your own; the service's "AI生成" label stays. Make smaller sizes from this file with tools the project already uses. |
+| README banner or social preview | `2304x768` (3:1) or `1280x640` (2:1, the GitHub social preview size) | Opaque | Keep the project name as the only text you ask for; the service's "AI生成" label stays. |
 | Docs illustration, empty state, onboarding art | `1536x1024` or `1024x1024` | Transparent | Reuse the same style wording across a set. |
 | Game sprite, texture, placeholder art | `1024x1024` | Transparent for sprites | Generate one, then pass it as a reference image for the rest of the set so the style stays consistent. |
 
