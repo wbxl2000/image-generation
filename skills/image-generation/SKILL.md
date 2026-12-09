@@ -9,13 +9,13 @@ Create images with the `generate_image` tool of this plugin (`mcp__plugin-kimi-i
 
 ## Workflow
 
-1. **Write the description.** Turn the request into a specific `description`: subject, setting, composition and framing, style or medium, lighting, color palette, and mood. Quote any text that must appear in the image exactly. Keep the details the user asked for in their own words. When editing, say what to change and what must stay the same.
+1. **Write the description.** Turn the request into a specific `description`: subject, setting, composition and framing, style or medium, lighting, color palette, and mood. Quote any text that must appear in the image exactly. Keep the details the user asked for in their own words. When editing, say what to change and what must stay the same. For diagrams, follow [Diagrams](#diagrams).
 2. **Choose the size.** Match the aspect ratio the user asked for or the intended use; otherwise keep the default `1024x1024`. See [Sizes](#sizes).
 3. **Choose the background.** Use `transparent` only for assets that need it, such as icons, logos, stickers, and cut-outs, and save them as `.png`.
 4. **Choose `output_path`.** Use the location the user asked for, or where the project expects the asset (for example `public/images/hero.png`). Otherwise save to `generated-images/<short-descriptive-name>.png` under the current working directory. Always pass an absolute path.
 5. **Add reference images** when the user supplies or points to images to edit, restyle, or combine: up to 8, as absolute local paths or public URLs. To refine an earlier result, pass that result's public URL from the tool output and describe the change.
 6. **Call the tool once and wait.** A generation usually takes 15-30 seconds and can take several minutes. Do not start another call for the same image because the first one seems slow.
-7. **Check the result.** The tool result includes the generated image. Look at it once and compare it with the request; do not zoom in on it, run scripts on it, or retouch it. If it clearly misses something the user asked for, say so and offer to generate it again instead of regenerating on your own; generate it again only after the user agrees, and at most once. Resizing or converting the saved file to fit where it is used is fine.
+7. **Check the result.** The tool result includes the generated image. Compare it with the request before replying; if it clearly misses something the user asked for, say so and offer to generate it again instead of regenerating on your own.
 8. **Show the result.** Tell the user where the image was saved and embed it in your reply with the Markdown line the tool returns, so apps that render images display it.
 
 For several images or variations, make one call per image, each with its own `output_path`, and run up to 4 calls in parallel. Each generated image uses the user's Kimi Code plan quota, so generate only what the user asked for.
@@ -30,6 +30,12 @@ Most requests come from inside a code repository. Use what the repository tells 
 - **Use real names.** Labels, screen names, and the product name should match the code and docs, quoted exactly.
 - **Update an existing asset** by passing it as a reference image and describing the change.
 - **Generating an image does not change code.** If the user wants the image used, update the references (Markdown, HTML, imports) as a separate edit and give the image meaningful alt text.
+
+### Diagrams
+
+Generated diagrams are pictures: the labels are drawn as pixels and cannot be edited later, and long or numerous labels may come out misspelled. When the user needs a diagram that the team will keep editing, suggest a Mermaid diagram in Markdown instead of or alongside the image.
+
+For an architecture or flow diagram, read the code first and include only components and connections you can confirm. Keep it to about 12 boxes with labels of 1-4 words, and ask for a clean flat style on a white or light background at `2048x1152` or `1536x1024`.
 
 ### Project assets
 
