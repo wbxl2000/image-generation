@@ -16,7 +16,7 @@ Create images with the `generate_image` tool of this plugin (`mcp__plugin-kimi-i
 5. **Add reference images** when the user supplies or points to images to edit, restyle, or combine: up to 8, as absolute local paths or public URLs. To refine an earlier result, pass that result's public URL from the tool output and describe the change.
 6. **Call the tool once and wait.** A generation usually takes 15-30 seconds and can take several minutes. Do not start another call for the same image because the first one seems slow.
 7. **Check the result.** The tool result includes the generated image. Compare it with the request before replying; if it clearly misses something the user asked for, say so and offer to generate it again instead of regenerating on your own.
-8. **Show the result.** Tell the user where the image was saved and embed it in your reply with the Markdown line the tool returns, so apps that render images display it.
+8. **Show the result.** Tell the user where the image was saved and embed it in your reply with the Markdown line the tool returns, so apps that render images display it. Keep the absolute path as returned, including any <> around paths with spaces or parentheses.
 
 For several images or variations, make one call per image, each with its own `output_path`, and run up to 4 calls in parallel. Each generated image uses the user's Kimi Code plan quota, so generate only what the user asked for.
 
